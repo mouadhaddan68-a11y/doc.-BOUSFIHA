@@ -1,0 +1,6 @@
+{
+  "name": "Dr Reda Bousfiha — Cabinet Médical",
+  "description": "Cabinet du Dr Reda Bousfiha : médecine générale, médecine esthétique, lasers médicaux et addictologie.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

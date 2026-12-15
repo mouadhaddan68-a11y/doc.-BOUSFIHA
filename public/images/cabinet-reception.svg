@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none" role="img" aria-label="Accueil du cabinet médical — illustration architecturale">
+  <rect width="800" height="600" fill="#EDE6DC" />
+  <rect x="44" y="44" width="712" height="512" rx="20" fill="#FAF7F2" stroke="#14202b" stroke-opacity="0.08" />
+  <!-- Night blue fluted panel -->
+  <rect x="390" y="72" width="160" height="390" rx="8" fill="#14202b" />
+  <line x1="414" y1="72" x2="414" y2="462" stroke="#F7F3EE" stroke-opacity="0.08" stroke-width="1.5" />
+  <line x1="438" y1="72" x2="438" y2="462" stroke="#F7F3EE" stroke-opacity="0.08" stroke-width="1.5" />
+  <line x1="462" y1="72" x2="462" y2="462" stroke="#F7F3EE" stroke-opacity="0.08" stroke-width="1.5" />
+  <line x1="486" y1="72" x2="486" y2="462" stroke="#F7F3EE" stroke-opacity="0.08" stroke-width="1.5" />
+  <line x1="510" y1="72" x2="510" y2="462" stroke="#F7F3EE" stroke-opacity="0.08" stroke-width="1.5" />
+  <line x1="534" y1="72" x2="534" y2="462" stroke="#F7F3EE" stroke-opacity="0.08" stroke-width="1.5" />
+  <!-- Travertine reception counter -->
+  <rect x="170" y="320" width="320" height="142" rx="16" fill="#E6DDD0" stroke="#B8956A" stroke-opacity="0.35" stroke-width="1.5" />
+  <rect x="194" y="346" width="272" height="1" fill="#14202b" stroke-opacity="0.08" />
+  <!-- Monogram plaque on wall -->
+  <rect x="230" y="156" width="112" height="112" rx="14" fill="#FFFFFF" stroke="#B8956A" stroke-opacity="0.45" stroke-width="1.5" />
+  <text x="286" y="222" text-anchor="middle" fill="#14202b" font-family="Georgia, serif" font-size="36" letter-spacing="2">RB</text>
+  <!-- Botanical sage accent -->
+  <ellipse cx="645" cy="438" rx="44" ry="26" fill="#DDE7E0" />
+  <rect x="615" y="424" width="60" height="68" rx="12" fill="#B8956A" fill-opacity="0.35" />
+  <path d="M645 424V310" stroke="#14202b" stroke-opacity="0.4" stroke-width="2" />
+  <circle cx="624" cy="340" r="18" fill="#DDE7E0" />
+  <circle cx="666" cy="322" r="22" fill="#C9D8CD" />
+  <circle cx="645" cy="296" r="20" fill="#DDE7E0" />
+  <!-- Floor line -->
+  <line x1="76" y1="492" x2="724" y2="492" stroke="#14202b" stroke-opacity="0.12" stroke-width="1.5" />
+</svg>

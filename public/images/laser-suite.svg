@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none" role="img" aria-label="Salle de laser médical — illustration architecturale">
+  <rect width="800" height="600" fill="#F2ECE4" />
+  <rect x="48" y="48" width="704" height="504" rx="20" fill="#FAF7F2" stroke="#14202b" stroke-opacity="0.08" />
+  <!-- Arched window -->
+  <path d="M510 552V210C510 148 560 98 622 98C684 98 734 148 734 210V552" fill="#DDE7E0" fill-opacity="0.65" />
+  <path d="M510 552V210C510 148 560 98 622 98C684 98 734 148 734 210V552" stroke="#14202b" stroke-opacity="0.12" stroke-width="1.5" />
+  <line x1="622" y1="98" x2="622" y2="552" stroke="#FAF7F2" stroke-width="3" />
+  <line x1="510" y1="270" x2="734" y2="270" stroke="#FAF7F2" stroke-width="3" />
+  <!-- Sleek clinical laser console -->
+  <rect x="170" y="210" width="136" height="270" rx="22" fill="#FFFFFF" stroke="#14202b" stroke-opacity="0.14" stroke-width="1.5" />
+  <rect x="188" y="150" width="100" height="68" rx="12" fill="#14202b" />
+  <rect x="198" y="160" width="80" height="48" rx="6" fill="#1E3040" />
+  <circle cx="238" cy="184" r="14" stroke="#B8956A" stroke-width="1.5" />
+  <circle cx="238" cy="184" r="5" fill="#B8956A" />
+  <!-- Brushed champagne trim -->
+  <rect x="292" y="232" width="10" height="226" rx="5" fill="#B8956A" fill-opacity="0.55" />
+  <!-- Articulated arm & precision wave -->
+  <path d="M268 272C335 272 340 370 398 370" stroke="#14202b" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round" />
+  <rect x="394" y="346" width="24" height="46" rx="8" fill="#14202b" />
+  <line x1="406" y1="398" x2="406" y2="428" stroke="#B8956A" stroke-width="2" stroke-dasharray="4 4" />
+  <!-- Treatment bed silhouette -->
+  <rect x="340" y="446" width="280" height="28" rx="14" fill="#E9E1D6" />
+  <rect x="364" y="426" width="66" height="22" rx="10" fill="#DDE7E0" />
+  <rect x="440" y="474" width="80" height="58" rx="6" fill="#14202b" fill-opacity="0.12" />
+  <!-- Floor line -->
+  <line x1="76" y1="532" x2="724" y2="532" stroke="#14202b" stroke-opacity="0.12" stroke-width="1.5" />
+</svg>

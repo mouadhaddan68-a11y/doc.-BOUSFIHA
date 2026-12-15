@@ -1,0 +1,644 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  ArrowRight,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+  Sparkles,
+  HeartHandshake,
+  Stethoscope,
+  Star,
+} from 'lucide-react';
+import { siteConfig } from '../data/siteConfig';
+import { siteImages } from '../data/images';
+import { serviceCategories, getServicesByCategory } from '../data/services';
+import { useLanguage } from '../context/LanguageContext';
+import { PageSeo } from '../components/PageSeo';
+import { Reveal } from '../components/Reveal';
+import { ResilientImage } from '../components/ResilientImage';
+import { BeforeAfterSlider } from '../components/BeforeAfterSlider';
+import { ContactSection } from '../components/ContactSection';
+import { hasConfiguredStats } from '../utils/whatsapp';
+
+export function HomePage() {
+  const { lang, t } = useLanguage();
+  const [openFaqId, setOpenFaqId] = useState<string | null>(siteConfig.faq[0]?.id ?? null);
+  const [reviewIndex, setReviewIndex] = useState(0);
+
+  const showReviews =
+    siteConfig.features.showReviews && siteConfig.reviews.length > 0;
+  const showStats = hasConfiguredStats(
+    siteConfig.stats,
+    siteConfig.features.showStats,
+  );
+  const showBeforeAfter =
+    siteConfig.features.showBeforeAfter &&
+    siteConfig.beforeAfterItems.length > 0;
+
+  const advantageIcons = [
+    HeartHandshake,
+    ShieldCheck,
+    Sparkles,
+    Stethoscope,
+  ];
+
+  const activeReview = siteConfig.reviews[reviewIndex];
+
+  return (
+    <>
+      <PageSeo
+        title={
+          lang === 'en'
+            ? 'Dr. Reda Bousfiha — General Medicine, Aesthetic Medicine, Lasers & Addictology'
+            : 'Dr Reda Bousfiha — Médecine générale, esthétique, lasers & addictologie'
+        }
+        description={
+          lang === 'en'
+            ? 'Medical clinic of Dr. Reda Bousfiha: family medicine, measured aesthetic medicine, medical lasers, and confidential addictology care.'
+            : 'Cabinet médical du Dr Reda Bousfiha : médecine générale, médecine esthétique, lasers médicaux et accompagnement en addictologie sur rendez-vous.'
+        }
+        path="/"
+      />
+
+      {/* 1. HERO */}
+      <section className="pt-10 pb-16 lg:pt-16 lg:pb-24 bg-[#F7F3EE]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#8C6A40]">
+                {t.home.heroKicker}
+              </p>
+
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.08] font-medium text-[#14202b]">
+                {t.home.heroTitlePrefix}{' '}
+                <span className="italic text-[#8C6A40]">{t.home.heroTitleAccent}</span>
+              </h1>
+
+              <p className="text-base sm:text-lg text-[#14202b]/80 leading-relaxed max-w-xl">
+                {t.home.heroSubtitle}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                <a
+                  href="#rendez-vous"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#14202b] text-[#F7F3EE] text-sm font-semibold hover:bg-[#1E3040] transition-colors"
+                >
+                  <span>{t.home.heroPrimaryCta}</span>
+                  <ArrowRight className="w-4 h-4 text-[#B8956A]" aria-hidden="true" />
+                </a>
+                <a
+                  href={siteConfig.contact.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg border border-[#14202b]/25 bg-[#FCFBF9] text-[#14202b] text-sm font-semibold hover:border-[#14202b] transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#8C6A40]" aria-hidden="true" />
+                  <span>{t.home.heroSecondaryCta}</span>
+                </a>
+              </div>
+
+              <p className="text-xs sm:text-sm text-[#14202b]/65 pt-2">
+                {t.home.heroTrustLine}
+              </p>
+            </div>
+
+            {/* 3-photo calm architectural & rooms collage (zero patient photos) */}
+            <div className="lg:col-span-6 grid grid-cols-12 gap-3 sm:gap-4 items-stretch">
+              <div className="col-span-7">
+                <div className="rounded-2xl overflow-hidden h-full min-h-[320px] sm:min-h-[420px] border border-[#14202b]/10 shadow-sm">
+                  <ResilientImage
+                    src={siteImages.heroPrimary.src}
+                    alt={lang === 'en' ? siteImages.heroPrimary.altEn : siteImages.heroPrimary.altFr}
+                    className="w-full h-full object-cover"
+                    eager
+                  />
+                </div>
+              </div>
+              <div className="col-span-5 flex flex-col gap-3 sm:gap-4">
+                <div className="rounded-2xl overflow-hidden aspect-[4/3] border border-[#14202b]/10 shadow-sm flex-1">
+                  <ResilientImage
+                    src={siteImages.heroSecondaryTop.src}
+                    alt={
+                      lang === 'en'
+                        ? siteImages.heroSecondaryTop.altEn
+                        : siteImages.heroSecondaryTop.altFr
+                    }
+                    className="w-full h-full object-cover"
+                    eager
+                  />
+                </div>
+                <div className="rounded-2xl overflow-hidden aspect-[4/3] border border-[#14202b]/10 shadow-sm flex-1">
+                  <ResilientImage
+                    src={siteImages.heroSecondaryBottom.src}
+                    alt={
+                      lang === 'en'
+                        ? siteImages.heroSecondaryBottom.altEn
+                        : siteImages.heroSecondaryBottom.altFr
+                    }
+                    className="w-full h-full object-cover"
+                    eager
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. BANDEAU DE 4 ATOUTS */}
+      <section className="py-12 bg-[#DDE7E0]/65 border-y border-[#14202b]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            {t.home.advantages.map((item, idx) => {
+              const Icon = advantageIcons[idx] ?? ShieldCheck;
+              return (
+                <Reveal key={item.title} delayMs={idx * 60}>
+                  <div className="h-full bg-[#FCFBF9]/90 rounded-2xl border border-[#14202b]/10 p-6 space-y-2.5">
+                    <Icon className="w-5 h-5 text-[#8C6A40]" aria-hidden="true" />
+                    <h2 className="font-serif text-xl font-semibold text-[#14202b]">
+                      {item.title}
+                    </h2>
+                    <p className="text-sm text-[#14202b]/75 leading-relaxed">
+                      {item.text}
+                    </p>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. AVIS GOOGLE (conditionnel) */}
+      {showReviews && activeReview && (
+        <section className="py-16 lg:py-20 bg-[#F7F3EE]">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#8C6A40] mb-2">
+                {t.home.reviewsKicker}
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#14202b]">
+                {t.home.reviewsTitlePrefix}{' '}
+                <span className="italic text-[#8C6A40]">{t.home.reviewsTitleAccent}</span>
+              </h2>
+            </div>
+
+            <div className="bg-[#FCFBF9] rounded-2xl border border-[#14202b]/10 p-8 sm:p-10 space-y-5">
+              <div className="flex justify-center gap-1" aria-label={`${activeReview.rating} sur 5`}>
+                {Array.from({ length: activeReview.rating }).map((_, i) => (
+                  <Star
+                    key={i}
+                    className="w-4 h-4 fill-[#B8956A] text-[#B8956A]"
+                    aria-hidden="true"
+                  />
+                ))}
+              </div>
+              <blockquote className="font-serif text-xl sm:text-2xl italic text-[#14202b] leading-relaxed">
+                « {activeReview.comment} »
+              </blockquote>
+              <p className="text-xs text-[#14202b]/65">
+                {activeReview.author} · {activeReview.date}
+              </p>
+
+              {siteConfig.reviews.length > 1 && (
+                <div className="flex items-center justify-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setReviewIndex((prev) =>
+                        prev === 0 ? siteConfig.reviews.length - 1 : prev - 1,
+                      )
+                    }
+                    aria-label="Avis précédent"
+                    className="w-10 h-10 rounded-full border border-[#14202b]/15 flex items-center justify-center hover:bg-[#14202b]/5 cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setReviewIndex((prev) =>
+                        prev === siteConfig.reviews.length - 1 ? 0 : prev + 1,
+                      )
+                    }
+                    aria-label="Avis suivant"
+                    className="w-10 h-10 rounded-full border border-[#14202b]/15 flex items-center justify-center hover:bg-[#14202b]/5 cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 4. LE DOCTEUR */}
+      <section className="py-16 lg:py-24 bg-[#F7F3EE]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            <div className="lg:col-span-5">
+              <Reveal>
+                <div className="rounded-2xl overflow-hidden aspect-[3/4] border border-[#14202b]/10 shadow-sm bg-[#EDE6DC]">
+                  <ResilientImage
+                    src={siteImages.doctorPortrait.src}
+                    alt={
+                      lang === 'en'
+                        ? siteImages.doctorPortrait.altEn
+                        : siteImages.doctorPortrait.altFr
+                    }
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              </Reveal>
+            </div>
+
+            <div className="lg:col-span-7 space-y-6">
+              <Reveal>
+                <div className="space-y-2">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-[#8C6A40]">
+                    {t.home.doctorKicker}
+                  </p>
+                  <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#14202b]">
+                    {t.home.doctorTitlePrefix}{' '}
+                    <span className="italic text-[#8C6A40]">{t.home.doctorTitleAccent}</span>
+                  </h2>
+                  <p className="text-sm font-medium text-[#14202b]/70">
+                    {t.home.doctorRole}
+                  </p>
+                </div>
+
+                <p className="text-base text-[#14202b]/80 leading-relaxed max-w-2xl">
+                  {lang === 'en' ? siteConfig.doctor.bioShortEn : siteConfig.doctor.bioShort}
+                </p>
+
+                <blockquote className="py-4 border-y border-[#14202b]/15 font-serif text-xl sm:text-2xl italic text-[#14202b] leading-snug max-w-2xl">
+                  {lang === 'en' ? siteConfig.doctor.quoteEn : siteConfig.doctor.quote}
+                </blockquote>
+
+                <div className="space-y-2.5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#14202b]/65">
+                    {lang === 'en'
+                      ? 'Medical Background & Training'
+                      : 'Formations & Diplômes'}
+                  </p>
+                  <ul className="space-y-2 text-sm text-[#14202b]/80">
+                    {siteConfig.doctor.formations.map((formation) => (
+                      <li key={formation} className="flex items-start gap-2.5">
+                        <span
+                          className="w-1.5 h-1.5 rounded-full bg-[#B8956A] shrink-0 mt-2"
+                          aria-hidden="true"
+                        />
+                        <span>{formation}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-2">
+                  <Link
+                    to="/dr-reda-bousfiha"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#14202b] hover:text-[#8C6A40] transition-colors underline underline-offset-8 decoration-[#B8956A]"
+                  >
+                    <span>{t.home.doctorLink}</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. NOS SOINS (4 GRANDES CARTES) */}
+      <section className="py-16 lg:py-24 bg-[#FCFBF9] border-y border-[#14202b]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="max-w-2xl space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#8C6A40]">
+                {t.home.careKicker}
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#14202b]">
+                {t.home.careTitlePrefix}{' '}
+                <span className="italic text-[#8C6A40]">{t.home.careTitleAccent}</span>
+              </h2>
+              <p className="text-base text-[#14202b]/75 leading-relaxed pt-1">
+                {t.home.careSubtitle}
+              </p>
+            </div>
+            <Link
+              to="/soins"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#14202b] text-[#F7F3EE] text-sm font-semibold hover:bg-[#1E3040] transition-colors shrink-0 self-start md:self-auto"
+            >
+              <span>{t.home.careAllBtn}</span>
+              <ArrowRight className="w-4 h-4 text-[#B8956A]" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            {serviceCategories.map((category, idx) => {
+              const items = getServicesByCategory(category.id);
+              const imgAsset = siteImages[category.imageKey];
+              return (
+                <Reveal key={category.id} delayMs={idx * 60}>
+                  <article className="h-full bg-[#F7F3EE] rounded-2xl border border-[#14202b]/10 overflow-hidden flex flex-col">
+                    <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#14202b]/10">
+                      <ResilientImage
+                        src={imgAsset.src}
+                        alt={lang === 'en' ? imgAsset.altEn : imgAsset.altFr}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+                      <div className="space-y-2">
+                        <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#14202b]">
+                          {lang === 'en' ? category.titleEn : category.title}
+                        </h3>
+                        <p className="text-sm font-medium text-[#8C6A40]">
+                          {lang === 'en' ? category.taglineEn : category.tagline}
+                        </p>
+                        <p className="text-sm text-[#14202b]/75 leading-relaxed">
+                          {lang === 'en' ? category.descriptionEn : category.description}
+                        </p>
+                      </div>
+
+                      <ul className="space-y-2 border-t border-[#14202b]/10 pt-4">
+                        {items.map((item) => (
+                          <li key={item.slug}>
+                            <Link
+                              to={`/soins/${item.slug}`}
+                              className="group flex items-center justify-between gap-2 py-1 text-sm font-medium text-[#14202b] hover:text-[#8C6A40] transition-colors"
+                            >
+                              <span>{item.title}</span>
+                              <ArrowRight
+                                className="w-3.5 h-3.5 text-[#14202b]/40 group-hover:text-[#8C6A40] group-hover:translate-x-0.5 transition-all shrink-0"
+                                aria-hidden="true"
+                              />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. BANDEAU DE CHIFFRES (masqué tant que rien n'est renseigné) */}
+      {showStats && (
+        <section className="py-12 bg-[#14202b] text-[#F7F3EE]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+            {siteConfig.stats.map((stat) => (
+              <div key={stat.id} className="space-y-1">
+                <p className="font-serif text-4xl font-semibold text-[#B8956A] tabular-nums">
+                  {stat.value}
+                </p>
+                <p className="text-sm text-[#F7F3EE]/80">
+                  {lang === 'en' ? stat.labelEn : stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 7. LE LASER MÉDICAL EN TOUTE SÉCURITÉ */}
+      <section className="py-16 lg:py-24 bg-[#14202b] text-[#F7F3EE]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-12 space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#B8956A]">
+              {t.home.laserKicker}
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#F7F3EE]">
+              {t.home.laserTitlePrefix}{' '}
+              <span className="italic text-[#B8956A]">{t.home.laserTitleAccent}</span>
+            </h2>
+            <p className="text-base text-[#F7F3EE]/80 leading-relaxed">
+              {t.home.laserSubtitle}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {t.home.laserSteps.map((step, idx) => (
+              <Reveal key={step.number} delayMs={idx * 70}>
+                <div className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-7 space-y-3">
+                  <span className="font-serif text-3xl font-medium text-[#B8956A] tabular-nums">
+                    {step.number}
+                  </span>
+                  <h3 className="font-serif text-2xl font-semibold text-[#F7F3EE]">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm text-[#F7F3EE]/80 leading-relaxed">
+                    {step.text}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. AVANT / APRÈS AVEC CURSEUR (masqué par défaut si features.showBeforeAfter est false) */}
+      {showBeforeAfter && (
+        <section className="py-16 lg:py-24 bg-[#F7F3EE]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl mb-12 space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#8C6A40]">
+                {t.home.beforeAfterKicker}
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#14202b]">
+                {t.home.beforeAfterTitlePrefix}{' '}
+                <span className="italic text-[#8C6A40]">
+                  {t.home.beforeAfterTitleAccent}
+                </span>
+              </h2>
+              <p className="text-sm text-[#14202b]/70">{t.home.beforeAfterNote}</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {siteConfig.beforeAfterItems.map((item) => (
+                <BeforeAfterSlider
+                  key={item.id}
+                  item={item}
+                  disclaimerNote={t.home.beforeAfterNote}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 9. VOTRE PARCOURS EN 4 ÉTAPES */}
+      <section className="py-16 lg:py-24 bg-[#F7F3EE]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-12 space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#8C6A40]">
+              {t.home.journeyKicker}
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#14202b]">
+              {t.home.journeyTitlePrefix}{' '}
+              <span className="italic text-[#8C6A40]">{t.home.journeyTitleAccent}</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {t.home.journeySteps.map((step, idx) => (
+              <Reveal key={step.number} delayMs={idx * 60}>
+                <div className="h-full bg-[#FCFBF9] rounded-2xl border border-[#14202b]/10 p-6 space-y-3">
+                  <span className="font-serif text-3xl font-medium text-[#8C6A40] tabular-nums">
+                    {step.number}
+                  </span>
+                  <h3 className="font-serif text-xl font-semibold text-[#14202b]">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm text-[#14202b]/75 leading-relaxed">
+                    {step.text}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 10. LE CABINET (GALERIE DE 4 PHOTOS) */}
+      <section className="py-16 lg:py-24 bg-[#DDE7E0]/45 border-y border-[#14202b]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div className="max-w-2xl space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#8C6A40]">
+                {t.home.cabinetKicker}
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#14202b]">
+                {t.home.cabinetTitlePrefix}{' '}
+                <span className="italic text-[#8C6A40]">{t.home.cabinetTitleAccent}</span>
+              </h2>
+              <p className="text-base text-[#14202b]/75 leading-relaxed">
+                {t.home.cabinetSubtitle}
+              </p>
+            </div>
+            <Link
+              to="/le-cabinet"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#14202b] hover:text-[#8C6A40] underline underline-offset-8 decoration-[#B8956A] shrink-0"
+            >
+              <span>{t.home.cabinetLink}</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {siteImages.gallery.map((photo, idx) => (
+              <Reveal key={photo.src} delayMs={idx * 60}>
+                <figure className="bg-[#FCFBF9] rounded-2xl border border-[#14202b]/10 overflow-hidden">
+                  <div className="aspect-[4/3] overflow-hidden">
+                    <ResilientImage
+                      src={photo.src}
+                      alt={lang === 'en' ? photo.altEn : photo.altFr}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <figcaption className="px-4 py-3 text-xs text-[#14202b]/75 font-medium">
+                    {photo.captionFr}
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 11. FAQ EN ACCORDÉON + CARTE AIDE */}
+      <section className="py-16 lg:py-24 bg-[#F7F3EE]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-5 space-y-6">
+              <div className="space-y-2">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#8C6A40]">
+                  {t.home.faqKicker}
+                </p>
+                <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#14202b]">
+                  {t.home.faqTitlePrefix}{' '}
+                  <span className="italic text-[#8C6A40]">{t.home.faqTitleAccent}</span>
+                </h2>
+              </div>
+
+              <div className="bg-[#14202b] text-[#F7F3EE] rounded-2xl p-6 sm:p-7 space-y-4">
+                <h3 className="font-serif text-2xl font-semibold">
+                  {t.home.faqHelpTitle}
+                </h3>
+                <p className="text-sm text-[#F7F3EE]/80 leading-relaxed">
+                  {t.home.faqHelpText}
+                </p>
+                <div className="flex flex-wrap gap-3 pt-1">
+                  <a
+                    href={siteConfig.contact.phoneHref}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#FCFBF9] text-[#14202b] text-xs font-semibold hover:bg-white transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#8C6A40]" aria-hidden="true" />
+                    <span>{t.mobileBar.call}</span>
+                  </a>
+                  <a
+                    href={siteConfig.contact.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#B8956A] text-[#14202b] text-xs font-semibold hover:bg-[#C9A77C] transition-colors"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 space-y-3">
+              {siteConfig.faq.map((item) => {
+                const isOpen = openFaqId === item.id;
+                return (
+                  <div
+                    key={item.id}
+                    className="bg-[#FCFBF9] rounded-xl border border-[#14202b]/10 overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-panel-${item.id}`}
+                      onClick={() => setOpenFaqId(isOpen ? null : item.id)}
+                      className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-[#14202b]/[0.02] transition-colors"
+                    >
+                      <span className="font-serif text-lg sm:text-xl font-semibold text-[#14202b]">
+                        {lang === 'en' ? item.questionEn : item.question}
+                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 text-[#8C6A40] shrink-0 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    {isOpen && (
+                      <div
+                        id={`faq-panel-${item.id}`}
+                        className="px-6 pb-5 text-sm text-[#14202b]/80 leading-relaxed border-t border-[#14202b]/5 pt-3"
+                      >
+                        {lang === 'en' ? item.answerEn : item.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 12. CONTACT & PRISE DE RENDEZ-VOUS */}
+      <ContactSection />
+    </>
+  );
+}
