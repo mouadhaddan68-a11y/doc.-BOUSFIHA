@@ -43,26 +43,26 @@ export const siteConfig = {
     whatsappDefaultMessage: 'Bonjour Dr Bousfiha, je souhaite prendre rendez-vous.',
     whatsappHref:
       'https://wa.me/212675354048?text=Bonjour%20Dr%20Bousfiha%2C%20je%20souhaite%20prendre%20rendez-vous.',
-    email: '[E-MAIL DU CABINET]',
-    city: '[VILLE]',
-    address: '[ADRESSE DU CABINET]',
-    accessNote: '[INDICATIONS D’ACCÈS, ÉTAGE, PARKING — À COMPLÉTER]',
+    email: '',
+    city: 'Fès, Maroc',
+    address: 'Bureaux Bensouda',
+    accessNote: 'Consultations sur rendez-vous.',
     hours: [
-      { day: 'Lundi – Vendredi', dayEn: 'Monday – Friday', time: '[HORAIRES D’OUVERTURE]' },
-      { day: 'Samedi', dayEn: 'Saturday', time: '[HORAIRES DU SAMEDI]' },
-      { day: 'Dimanche', dayEn: 'Sunday', time: 'Fermé / Closed' },
+      { day: 'Consultations', dayEn: 'Appointments', time: 'Sur rendez-vous' },
+      
+      
     ],
-    googleMapsLink: '[LIEN GOOGLE MAPS]',
-    googleMapsEmbedUrl: '', // Renseigner une URL d'intégration Google Maps valide pour afficher la carte au clic
-    directionsLink: '[LIEN ITINÉRAIRE]',
-    servedAreas: '[ZONES DESSERVIES — À COMPLÉTER]',
+    googleMapsLink: 'https://www.google.com/maps/search/?api=1&query=Dr+Reda+Bousfiha+Bureaux+Bensouda+Fes',
+    googleMapsEmbedUrl: 'https://maps.google.com/maps?q=Dr%20Reda%20Bousfiha%20Bureaux%20Bensouda%20Fes&output=embed',
+    directionsLink: 'https://www.google.com/maps/search/?api=1&query=Dr+Reda+Bousfiha+Bureaux+Bensouda+Fes',
+    servedAreas: 'Fès',
     // Optionnel : si renseignée, une carte « Réserver en ligne » apparaît dans la section Contact
     bookingUrl: '',
   },
 
   doctor: {
-    orderNumber: '[N° D’INSCRIPTION À L’ORDRE DES MÉDECINS]',
-    experiencePlaceholder: '[ANNÉES D’EXPÉRIENCE — À COMPLÉTER]',
+    orderNumber: '',
+    experiencePlaceholder: '',
     quote:
       '« Prendre le temps d’écouter chaque patient est le point de départ de tout soin juste, mesuré et respectueux. »',
     quoteEn:
@@ -76,11 +76,7 @@ export const siteConfig = {
       'Sa pratique réunit également des compétences complémentaires en médecine esthétique, en lasers médicaux et en addictologie, permettant une prise en charge globale dans un cadre médical rigoureux et confidentiel.',
       'Chaque consultation débute par un échange approfondi afin de comprendre vos attentes, d’évaluer votre état de santé et de vous proposer une orientation adaptée, sans précipitation.',
     ],
-    formations: [
-      '[DIPLÔME DE MÉDECINE GÉNÉRALE — UNIVERSITÉ ET ANNÉE À COMPLÉTER]',
-      '[FORMATION / DIPLÔME EN MÉDECINE ESTHÉTIQUE ET LASERS MÉDICAUX — À COMPLÉTER]',
-      '[FORMATION / DIPLÔME EN ADDICTOLOGIE — À COMPLÉTER]',
-    ],
+    formations: [],
     languages: ['Français', 'Arabe', 'Anglais'],
     languagesEn: ['French', 'Arabic', 'English'],
   },
@@ -189,11 +185,11 @@ export const siteConfig = {
 
   legal: {
     editorName: 'Dr Reda Bousfiha',
-    professionalTitle: 'Médecin généraliste — [QUALIFICATIONS / DU COMPLÉMENTAIRES À COMPLÉTER]',
-    orderRegistration: '[N° D’INSCRIPTION À L’ORDRE DES MÉDECINS — À COMPLÉTER]',
-    address: '[ADRESSE DU CABINET — À COMPLÉTER]',
+    professionalTitle: 'Médecin',
+    orderRegistration: '',
+    address: 'Bureaux Bensouda, Fès, Maroc',
     phone: '06 75 35 40 48',
-    email: '[E-MAIL DU CABINET — À COMPLÉTER]',
+    email: '',
     hostName: 'Cloudflare Pages (Cloudflare, Inc.)',
     hostDetails: '101 Townsend St, San Francisco, CA 94107, États-Unis — https://www.cloudflare.com',
     dataPolicy:
