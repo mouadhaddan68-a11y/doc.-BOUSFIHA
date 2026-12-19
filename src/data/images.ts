@@ -35,9 +35,9 @@ export const siteImages = {
     altEn: 'Building facade where the clinic is located in Bensouda',
   },
 
-  // Portrait du Docteur (placeholder provisoire à remplacer par votre portrait réel)
+  // Portrait officiel fourni pour le Dr Bousfiha
   doctorPortrait: {
-    src: '/images/dr-reda-bousfiha.webp',
+    src: '/images/dr-bousfiha-portrait-20261219.webp',
     altFr: 'Portrait du Dr Reda Bousfiha, médecin au cabinet',
     altEn: 'Portrait of Dr Reda Bousfiha at his clinic',
   },
