@@ -382,24 +382,27 @@ export function HomePage() {
                   {lang === 'en' ? siteConfig.doctor.quoteEn : siteConfig.doctor.quote}
                 </blockquote>
 
-                <div className="space-y-2.5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#14202b]/65">
-                    {lang === 'en'
-                      ? 'Medical Background & Training'
-                      : 'Formations & Diplômes'}
-                  </p>
-                  <ul className="space-y-2 text-sm text-[#14202b]/80">
-                    {siteConfig.doctor.formations.map((formation) => (
-                      <li key={formation} className="flex items-start gap-2.5">
-                        <span
-                          className="w-1.5 h-1.5 rounded-full bg-[#B8956A] shrink-0 mt-2"
-                          aria-hidden="true"
-                        />
-                        <span>{formation}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                {siteConfig.doctor.formations.length > 0 && (
+                  <div className="space-y-2.5">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#14202b]/65">
+                      {lang === 'en'
+                        ? 'Medical Background & Training'
+                        : 'Formations & Diplômes'}
+                    </p>
+                    <ul className="space-y-2 text-sm text-[#14202b]/80">
+                      {siteConfig.doctor.formations.map((formation) => (
+                        <li key={formation} className="flex items-start gap-2.5">
+                          <span
+                            className="w-1.5 h-1.5 rounded-full bg-[#B8956A] shrink-0 mt-2"
+                            aria-hidden="true"
+                          />
+                          <span>{formation}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+  
+                  )}
 
                 <div className="pt-2">
                   <Link
