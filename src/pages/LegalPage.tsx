@@ -32,10 +32,12 @@ export function LegalPage() {
               <p>
                 <strong>Qualité :</strong> {siteConfig.legal.professionalTitle}
               </p>
-              <p>
-                <strong>Inscription à l’Ordre des médecins :</strong>{' '}
-                {siteConfig.legal.orderRegistration}
-              </p>
+              {siteConfig.legal.orderRegistration && (
+                <p>
+                  <strong>Inscription à l’Ordre des médecins :</strong>{' '}
+                  {siteConfig.legal.orderRegistration}
+                </p>
+              )}
               <p>
                 <strong>Adresse du cabinet :</strong> {siteConfig.legal.address}
               </p>
