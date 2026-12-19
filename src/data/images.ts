@@ -37,9 +37,9 @@ export const siteImages = {
 
   // Portrait du Docteur (placeholder provisoire à remplacer par votre portrait réel)
   doctorPortrait: {
-    src: '/cabinet-facade.jpg',
-    altFr: 'Façade du bâtiment qui accueille le cabinet du Dr Reda Bousfiha',
-    altEn: 'Building facade where Dr. Reda Bousfiha clinic is located',
+    src: '/images/dr-reda-bousfiha.webp',
+    altFr: 'Portrait du Dr Reda Bousfiha, médecin au cabinet',
+    altEn: 'Portrait of Dr Reda Bousfiha at his clinic',
   },
 
   // Les 4 grandes catégories de soins
