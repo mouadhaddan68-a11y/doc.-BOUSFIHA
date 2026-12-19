@@ -29,7 +29,7 @@ export function DoctorPage() {
                 />
               </div>
               <p className="mt-3 text-xs text-[#14202b]/65">
-                Espace d’accueil du cabinet du Dr Reda Bousfiha
+                Portrait du Dr Reda Bousfiha
               </p>
             </div>
 
