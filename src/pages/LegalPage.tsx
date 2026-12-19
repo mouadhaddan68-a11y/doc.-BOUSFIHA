@@ -42,9 +42,11 @@ export function LegalPage() {
               <p>
                 <strong>Téléphone :</strong> {siteConfig.legal.phone}
               </p>
-              <p>
-                <strong>Adresse électronique :</strong> {siteConfig.legal.email}
-              </p>
+              {siteConfig.legal.email && (
+                <p>
+                  <strong>Adresse électronique :</strong> {siteConfig.legal.email}
+                </p>
+              )}
             </div>
 
             <div className="bg-[#FCFBF9] rounded-2xl border border-[#14202b]/10 p-6 sm:p-8 space-y-2.5">
