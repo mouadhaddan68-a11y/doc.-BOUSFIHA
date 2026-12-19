@@ -30,16 +30,16 @@ export const siteImages = {
     altEn: 'Treatment room at the medical clinic',
   },
   heroArchitectural: {
-    src: '/images/cabinet-reception.svg',
-    altFr: 'Espace d’accueil du cabinet Dr Reda Bousfiha',
-    altEn: 'Reception area of Dr. Reda Bousfiha clinic',
+    src: '/cabinet-facade.jpg',
+    altFr: 'Façade du bâtiment qui accueille le cabinet à Bensouda',
+    altEn: 'Building facade where the clinic is located in Bensouda',
   },
 
   // Portrait du Docteur (placeholder provisoire à remplacer par votre portrait réel)
   doctorPortrait: {
-    src: '/cabinet-accueil.jpg',
-    altFr: 'Espace d’accueil du cabinet du Dr Reda Bousfiha',
-    altEn: 'Reception area of Dr. Reda Bousfiha clinic',
+    src: '/cabinet-facade.jpg',
+    altFr: 'Façade du bâtiment qui accueille le cabinet du Dr Reda Bousfiha',
+    altEn: 'Building facade where Dr. Reda Bousfiha clinic is located',
   },
 
   // Les 4 grandes catégories de soins
@@ -67,25 +67,25 @@ export const siteImages = {
   // Galerie du cabinet (4 photos)
   gallery: [
     {
-      src: '/images/cabinet-reception.svg',
+      src: '/cabinet-facade.jpg',
       altFr: 'Accueil chaleureux et discret du cabinet',
       altEn: 'Warm and discreet clinic reception',
       captionFr: 'Espace d’accueil et d’orientation',
     },
     {
-      src: '/src/assets/images/care_general_medicine_1797362100301.jpg',
+      src: '/cabinet-accueil.jpg',
       altFr: 'Salle de consultation de médecine générale',
       altEn: 'General medicine consultation room',
       captionFr: 'Salle de consultation médicale',
     },
     {
-      src: '/src/assets/images/care_aesthetic_medicine_1797362100675.jpg',
+      src: '/cabinet-salle-attente.jpg',
       altFr: 'Salle dédiée aux soins esthétiques dans des tons apaisants',
       altEn: 'Soothing aesthetic care suite',
       captionFr: 'Espace médecine esthétique',
     },
     {
-      src: '/src/assets/images/care_addictology_support_1797362101304.jpg',
+      src: '/cabinet-salle-attente-verset.jpg',
       altFr: 'Salon d’entretien confidentiel pour l’accompagnement en addictologie',
       altEn: 'Confidential counseling lounge for addictology support',
       captionFr: 'Espace d’écoute confidentiel',
