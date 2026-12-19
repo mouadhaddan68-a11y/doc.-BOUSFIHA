@@ -90,9 +90,11 @@ export function DoctorPage() {
                   <p className="text-sm text-[#14202b]/80">
                     {siteConfig.doctor.languages.join(' · ')}
                   </p>
-                  <p className="text-xs text-[#14202b]/65 pt-1">
-                    Expérience clinique : {siteConfig.doctor.experiencePlaceholder}
-                  </p>
+                  {siteConfig.doctor.experiencePlaceholder && (
+                    <p className="text-xs text-[#14202b]/65 pt-1">
+                      Expérience clinique : {siteConfig.doctor.experiencePlaceholder}
+                    </p>
+                  )}
                 </div>
               </div>
 
