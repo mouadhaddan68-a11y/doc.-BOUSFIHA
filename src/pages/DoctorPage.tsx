@@ -29,7 +29,7 @@ export function DoctorPage() {
                 />
               </div>
               <p className="mt-3 text-xs text-[#14202b]/65">
-                Inscription à l’Ordre des médecins : {siteConfig.doctor.orderNumber}
+                Espace d’accueil du cabinet du Dr Reda Bousfiha
               </p>
             </div>
 
@@ -57,25 +57,28 @@ export function DoctorPage() {
               </blockquote>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="bg-[#FCFBF9] rounded-2xl border border-[#14202b]/10 p-6 space-y-3">
-                  <div className="flex items-center gap-2 text-[#8C6A40]">
-                    <Award className="w-5 h-5" aria-hidden="true" />
-                    <h2 className="font-serif text-xl font-semibold text-[#14202b]">
-                      Parcours & Formations
-                    </h2>
+                {siteConfig.doctor.formations.length > 0 && (
+                  <div className="bg-[#FCFBF9] rounded-2xl border border-[#14202b]/10 p-6 space-y-3">
+                    <div className="flex items-center gap-2 text-[#8C6A40]">
+                      <Award className="w-5 h-5" aria-hidden="true" />
+                      <h2 className="font-serif text-xl font-semibold text-[#14202b]">
+                        Parcours & Formations
+                      </h2>
+                    </div>
+                    <ul className="space-y-2 text-sm text-[#14202b]/80">
+                      {siteConfig.doctor.formations.map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <span
+                            className="w-1.5 h-1.5 rounded-full bg-[#B8956A] shrink-0 mt-2"
+                            aria-hidden="true"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <ul className="space-y-2 text-sm text-[#14202b]/80">
-                    {siteConfig.doctor.formations.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <span
-                          className="w-1.5 h-1.5 rounded-full bg-[#B8956A] shrink-0 mt-2"
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+  
+                  )}
 
                 <div className="bg-[#FCFBF9] rounded-2xl border border-[#14202b]/10 p-6 space-y-3">
                   <div className="flex items-center gap-2 text-[#8C6A40]">
