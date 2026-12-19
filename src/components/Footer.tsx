@@ -157,10 +157,14 @@ export function Footer() {
                 WhatsApp
               </a>
             </p>
-            <p className="flex items-center gap-2.5">
-              <Mail className="w-4 h-4 text-[#B8956A] shrink-0" aria-hidden="true" />
-              <span>{siteConfig.contact.email}</span>
-            </p>
+            {siteConfig.contact.email && (
+              <p className="flex items-center gap-2.5">
+                <Mail className="w-4 h-4 text-[#B8956A] shrink-0" aria-hidden="true" />
+                <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-[#B8956A] transition-colors">
+                  {siteConfig.contact.email}
+                </a>
+              </p>
+            )}
             <div className="pt-2 space-y-1 text-xs text-[#F7F3EE]/70">
               <p className="flex items-center gap-1.5 text-[#B8956A] font-medium">
                 <Clock className="w-3.5 h-3.5" aria-hidden="true" />
