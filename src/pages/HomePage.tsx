@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -24,10 +24,52 @@ import { BeforeAfterSlider } from '../components/BeforeAfterSlider';
 import { ContactSection } from '../components/ContactSection';
 import { hasConfiguredStats } from '../utils/whatsapp';
 
+const heroSlides = [
+  {
+    src: siteImages.heroPrimary.src,
+    altFr: siteImages.heroPrimary.altFr,
+    altEn: siteImages.heroPrimary.altEn,
+    captionFr: 'Un cadre médical pensé pour votre confort',
+    captionEn: 'A medical setting designed for your comfort',
+  },
+  {
+    src: siteImages.heroSecondaryTop.src,
+    altFr: siteImages.heroSecondaryTop.altFr,
+    altEn: siteImages.heroSecondaryTop.altEn,
+    captionFr: 'Une consultation fondée sur l’écoute',
+    captionEn: 'Consultations built around listening',
+  },
+  {
+    src: siteImages.heroSecondaryBottom.src,
+    altFr: siteImages.heroSecondaryBottom.altFr,
+    altEn: siteImages.heroSecondaryBottom.altEn,
+    captionFr: 'Des espaces dédiés à votre accompagnement',
+    captionEn: 'Dedicated spaces for your care',
+  },
+  {
+    src: siteImages.heroArchitectural.src,
+    altFr: siteImages.heroArchitectural.altFr,
+    altEn: siteImages.heroArchitectural.altEn,
+    captionFr: 'Un accueil discret et chaleureux',
+    captionEn: 'A warm and discreet welcome',
+  },
+] as const;
+
 export function HomePage() {
   const { lang, t } = useLanguage();
   const [openFaqId, setOpenFaqId] = useState<string | null>(siteConfig.faq[0]?.id ?? null);
   const [reviewIndex, setReviewIndex] = useState(0);
+  const [heroIndex, setHeroIndex] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => {
+      setHeroIndex((current) => (current + 1) % heroSlides.length);
+    }, 5600);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const activeHeroSlide = heroSlides[heroIndex] ?? heroSlides[0];
 
   const showReviews =
     siteConfig.features.showReviews && siteConfig.reviews.length > 0;
@@ -64,85 +106,145 @@ export function HomePage() {
         path="/"
       />
 
-      {/* 1. HERO */}
-      <section className="pt-10 pb-16 lg:pt-16 lg:pb-24 bg-[#F7F3EE]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-6">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#8C6A40]">
+      {/* 1. HERO — accueil éditorial avec galerie dynamique */}
+      <section className="relative isolate overflow-hidden bg-[#F7F3EE] pt-8 pb-14 lg:pt-14 lg:pb-20">
+        <div className="pointer-events-none absolute -right-28 -top-28 h-96 w-96 rounded-full bg-[#DDE7E0]/70 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-36 -left-24 h-96 w-96 rounded-full bg-[#B8956A]/10 blur-3xl" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-5 space-y-7">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-[#B8956A]/35 bg-[#FCFBF9] px-4 py-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#8C6A40]">
+                <span className="h-2 w-2 rounded-full bg-[#8C6A40]" aria-hidden="true" />
                 {t.home.heroKicker}
-              </p>
+              </div>
 
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.08] font-medium text-[#14202b]">
-                {t.home.heroTitlePrefix}{' '}
-                <span className="italic text-[#8C6A40]">{t.home.heroTitleAccent}</span>
-              </h1>
+              <div className="space-y-5">
+                <h1 className="font-serif text-[2.65rem] sm:text-5xl lg:text-[3.65rem] leading-[1.04] font-medium tracking-tight text-[#14202b]">
+                  {t.home.heroTitlePrefix}{' '}
+                  <span className="italic text-[#8C6A40]">{t.home.heroTitleAccent}</span>
+                  <span className="text-[#14202b]">.</span>
+                </h1>
+                <p className="text-base sm:text-lg text-[#14202b]/75 leading-[1.85] max-w-xl">
+                  {t.home.heroSubtitle}
+                </p>
+              </div>
 
-              <p className="text-base sm:text-lg text-[#14202b]/80 leading-relaxed max-w-xl">
-                {t.home.heroSubtitle}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
                 <a
                   href="#rendez-vous"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#14202b] text-[#F7F3EE] text-sm font-semibold hover:bg-[#1E3040] transition-colors"
+                  className="group inline-flex items-center justify-center gap-3 px-6 py-4 rounded-xl bg-[#14202b] text-[#F7F3EE] text-sm font-semibold shadow-lg shadow-[#14202b]/10 hover:bg-[#26394a] hover:-translate-y-0.5 transition-all"
                 >
                   <span>{t.home.heroPrimaryCta}</span>
-                  <ArrowRight className="w-4 h-4 text-[#B8956A]" aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 text-[#B8956A] transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </a>
                 <a
                   href={siteConfig.contact.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg border border-[#14202b]/25 bg-[#FCFBF9] text-[#14202b] text-sm font-semibold hover:border-[#14202b] transition-colors"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl border border-[#14202b]/15 bg-[#FCFBF9] text-[#14202b] text-sm font-semibold hover:border-[#8C6A40]/60 hover:bg-white transition-colors"
                 >
                   <MessageCircle className="w-4 h-4 text-[#8C6A40]" aria-hidden="true" />
                   <span>{t.home.heroSecondaryCta}</span>
                 </a>
               </div>
 
-              <p className="text-xs sm:text-sm text-[#14202b]/65 pt-2">
-                {t.home.heroTrustLine}
-              </p>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-[#14202b]/10 pt-5 text-xs sm:text-sm text-[#14202b]/65">
+                <span className="inline-flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#8C6A40]" aria-hidden="true" />
+                  {lang === 'en' ? 'Medical confidentiality' : 'Confidentialité médicale'}
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <HeartHandshake className="w-4 h-4 text-[#8C6A40]" aria-hidden="true" />
+                  {lang === 'en' ? 'Attentive support' : 'Accompagnement attentif'}
+                </span>
+              </div>
             </div>
 
-            {/* 3-photo calm architectural & rooms collage (zero patient photos) */}
-            <div className="lg:col-span-6 grid grid-cols-12 gap-3 sm:gap-4 items-stretch">
-              <div className="col-span-7">
-                <div className="rounded-2xl overflow-hidden h-full min-h-[320px] sm:min-h-[420px] border border-[#14202b]/10 shadow-sm">
-                  <ResilientImage
-                    src={siteImages.heroPrimary.src}
-                    alt={lang === 'en' ? siteImages.heroPrimary.altEn : siteImages.heroPrimary.altFr}
-                    className="w-full h-full object-cover"
-                    eager
-                  />
+            <div className="lg:col-span-7">
+              <div className="relative h-[390px] sm:h-[500px] lg:h-[570px] overflow-hidden rounded-[26px] sm:rounded-[32px] border border-[#14202b]/10 bg-[#DDE7E0] shadow-2xl shadow-[#14202b]/10">
+                {heroSlides.map((slide, index) => (
+                  <div
+                    key={slide.src}
+                    aria-hidden={index !== heroIndex}
+                    className={'absolute inset-0 transition-opacity duration-1000 ease-in-out ' + (index === heroIndex ? 'opacity-100' : 'opacity-0')}
+                  >
+                    <ResilientImage
+                      src={slide.src}
+                      alt={index === heroIndex ? (lang === 'en' ? slide.altEn : slide.altFr) : ''}
+                      className="h-full w-full object-cover"
+                      eager={index === 0}
+                    />
+                  </div>
+                ))}
+
+                <div className="absolute inset-0 bg-gradient-to-t from-[#101c27]/80 via-[#101c27]/10 to-[#101c27]/5" />
+
+                <div className="absolute left-5 top-5 sm:left-7 sm:top-7 inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/90 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#14202b] shadow-sm backdrop-blur">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#8C6A40]" aria-hidden="true" />
+                  {lang === 'en' ? 'Medical practice' : 'Cabinet médical'}
+                </div>
+
+                <div className="absolute right-5 top-5 sm:right-7 sm:top-7 rounded-full border border-white/30 bg-[#14202b]/35 px-3 py-2 text-[11px] font-semibold tracking-[0.16em] text-white backdrop-blur">
+                  {String(heroIndex + 1).padStart(2, '0')} / {String(heroSlides.length).padStart(2, '0')}
+                </div>
+
+                <div className="absolute bottom-0 left-0 right-0 flex flex-col sm:flex-row sm:items-end justify-between gap-5 p-5 sm:p-7">
+                  <div className="max-w-md text-white">
+                    <p className="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-white/70 mb-2">
+                      {lang === 'en' ? 'Dr Reda Bousfiha' : 'Dr Reda Bousfiha'}
+                    </p>
+                    <h2 className="font-serif text-2xl sm:text-3xl font-medium leading-tight">
+                      {lang === 'en' ? 'Care that begins with listening.' : 'Une médecine qui commence par l’écoute.'}
+                    </h2>
+                    <p className="mt-2 text-xs sm:text-sm text-white/80">
+                      {lang === 'en' ? activeHeroSlide.captionEn : activeHeroSlide.captionFr}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2 self-start sm:self-auto">
+                    <button
+                      type="button"
+                      onClick={() => setHeroIndex((current) => (current - 1 + heroSlides.length) % heroSlides.length)}
+                      aria-label={lang === 'en' ? 'Previous image' : 'Image précédente'}
+                      className="h-10 w-10 rounded-full border border-white/35 bg-white/10 text-white flex items-center justify-center backdrop-blur hover:bg-white/25 transition-colors"
+                    >
+                      <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                    <div className="flex items-center gap-1.5 px-1" aria-label={lang === 'en' ? 'Gallery images' : 'Images de la galerie'}>
+                      {heroSlides.map((slide, index) => (
+                        <button
+                          key={slide.src}
+                          type="button"
+                          onClick={() => setHeroIndex(index)}
+                          aria-label={lang === 'en' ? 'Show image ' + (index + 1) : 'Afficher l’image ' + (index + 1)}
+                          aria-pressed={heroIndex === index}
+                          className={'h-2 rounded-full transition-all ' + (heroIndex === index ? 'w-7 bg-white' : 'w-2 bg-white/55 hover:bg-white/85')}
+                        />
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setHeroIndex((current) => (current + 1) % heroSlides.length)}
+                      aria-label={lang === 'en' ? 'Next image' : 'Image suivante'}
+                      className="h-10 w-10 rounded-full border border-white/35 bg-white/10 text-white flex items-center justify-center backdrop-blur hover:bg-white/25 transition-colors"
+                    >
+                      <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  </div>
                 </div>
               </div>
-              <div className="col-span-5 flex flex-col gap-3 sm:gap-4">
-                <div className="rounded-2xl overflow-hidden aspect-[4/3] border border-[#14202b]/10 shadow-sm flex-1">
-                  <ResilientImage
-                    src={siteImages.heroSecondaryTop.src}
-                    alt={
-                      lang === 'en'
-                        ? siteImages.heroSecondaryTop.altEn
-                        : siteImages.heroSecondaryTop.altFr
-                    }
-                    className="w-full h-full object-cover"
-                    eager
-                  />
-                </div>
-                <div className="rounded-2xl overflow-hidden aspect-[4/3] border border-[#14202b]/10 shadow-sm flex-1">
-                  <ResilientImage
-                    src={siteImages.heroSecondaryBottom.src}
-                    alt={
-                      lang === 'en'
-                        ? siteImages.heroSecondaryBottom.altEn
-                        : siteImages.heroSecondaryBottom.altFr
-                    }
-                    className="w-full h-full object-cover"
-                    eager
-                  />
-                </div>
+
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-3 mt-4">
+                {[
+                  lang === 'en' ? 'General medicine' : 'Médecine générale',
+                  lang === 'en' ? 'Aesthetic medicine' : 'Médecine esthétique',
+                  lang === 'en' ? 'Lasers & addictology' : 'Lasers & addictologie',
+                ].map((label) => (
+                  <div key={label} className="min-h-[58px] rounded-xl border border-[#14202b]/10 bg-[#FCFBF9]/85 px-2 sm:px-4 py-3 flex items-center justify-center text-center text-[10px] sm:text-xs font-semibold leading-snug text-[#14202b]/75">
+                    {label}
+                  </div>
+                ))}
               </div>
             </div>
           </div>
