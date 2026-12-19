@@ -45,13 +45,13 @@ export const siteImages = {
   // Les 4 grandes catégories de soins
   categoryGeneralMedicine: {
     src: '/cabinet-salle-attente.jpg',
-    altFr: 'Cabinet de consultation de médecine générale',
-    altEn: 'General medicine consultation room',
+    altFr: 'Salle d’attente du cabinet médical',
+    altEn: 'Waiting room at the medical clinic',
   },
   categoryAestheticMedicine: {
     src: '/cabinet-accueil.jpg',
-    altFr: 'Salle dédiée à la médecine esthétique',
-    altEn: 'Aesthetic medicine treatment suite',
+    altFr: 'Espace d’accueil du cabinet médical',
+    altEn: 'Reception area of the medical clinic',
   },
   categoryMedicalLasers: {
     src: '/cabinet-salle-laser.jpg',
@@ -60,35 +60,35 @@ export const siteImages = {
   },
   categoryAddictology: {
     src: '/cabinet-salle-attente-verset.jpg',
-    altFr: 'Espace d’écoute confidentiel en addictologie',
-    altEn: 'Confidential addictology consultation room',
+    altFr: 'Salle d’attente du cabinet, avec décoration murale',
+    altEn: 'Clinic waiting room with wall decoration',
   },
 
   // Galerie du cabinet (4 photos)
   gallery: [
     {
       src: '/cabinet-facade.jpg',
-      altFr: 'Accueil chaleureux et discret du cabinet',
-      altEn: 'Warm and discreet clinic reception',
-      captionFr: 'Espace d’accueil et d’orientation',
+      altFr: 'Façade du bâtiment qui accueille le cabinet à Bensouda',
+      altEn: 'Building facade where the clinic is located in Bensouda',
+      captionFr: 'Façade du cabinet à Bensouda',
     },
     {
       src: '/cabinet-accueil.jpg',
-      altFr: 'Salle de consultation de médecine générale',
-      altEn: 'General medicine consultation room',
-      captionFr: 'Salle de consultation médicale',
+      altFr: 'Espace d’accueil du cabinet médical',
+      altEn: 'Reception area of the medical clinic',
+      captionFr: 'Espace d’accueil',
     },
     {
       src: '/cabinet-salle-attente.jpg',
-      altFr: 'Salle dédiée aux soins esthétiques dans des tons apaisants',
-      altEn: 'Soothing aesthetic care suite',
-      captionFr: 'Espace médecine esthétique',
+      altFr: 'Salle d’attente du cabinet médical',
+      altEn: 'Waiting room at the medical clinic',
+      captionFr: 'Salle d’attente',
     },
     {
       src: '/cabinet-salle-attente-verset.jpg',
-      altFr: 'Salon d’entretien confidentiel pour l’accompagnement en addictologie',
-      altEn: 'Confidential counseling lounge for addictology support',
-      captionFr: 'Espace d’écoute confidentiel',
+      altFr: 'Salle d’attente du cabinet, avec décoration murale',
+      altEn: 'Clinic waiting room with wall decoration',
+      captionFr: 'Espace d’attente',
     },
   ],
 } as const satisfies Record<string, SiteImageAsset | readonly SiteImageAsset[]>;
