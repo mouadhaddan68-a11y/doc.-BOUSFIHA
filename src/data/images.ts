@@ -15,19 +15,19 @@ export interface SiteImageAsset {
 export const siteImages = {
   // Hero — collage architectural et salles de soins (sans photo de patient)
   heroPrimary: {
-    src: '/src/assets/images/care_aesthetic_medicine_1797362100675.jpg',
-    altFr: 'Espace de soin lumineux et apaisant du cabinet médical',
-    altEn: 'Bright and serene medical care suite at the clinic',
+    src: '/cabinet-salle-attente.jpg',
+    altFr: 'Salle d’attente du cabinet du Dr Reda Bousfiha',
+    altEn: 'Waiting room of Dr. Reda Bousfiha clinic',
   },
   heroSecondaryTop: {
-    src: '/src/assets/images/care_general_medicine_1797362100301.jpg',
-    altFr: 'Bureau de consultation de médecine générale avec stéthoscope',
-    altEn: 'General medicine consultation desk with stethoscope',
+    src: '/cabinet-accueil.jpg',
+    altFr: 'Espace d’accueil du cabinet médical',
+    altEn: 'Reception area of the medical clinic',
   },
   heroSecondaryBottom: {
-    src: '/src/assets/images/care_addictology_support_1797362101304.jpg',
-    altFr: 'Salon de consultation calme et confidentiel',
-    altEn: 'Quiet and confidential consultation lounge',
+    src: '/cabinet-salle-laser.jpg',
+    altFr: 'Salle de soins du cabinet médical',
+    altEn: 'Treatment room at the medical clinic',
   },
   heroArchitectural: {
     src: '/images/cabinet-reception.svg',
@@ -37,29 +37,29 @@ export const siteImages = {
 
   // Portrait du Docteur (placeholder provisoire à remplacer par votre portrait réel)
   doctorPortrait: {
-    src: '/src/assets/images/doctor_portrait_1797362099930.jpg',
-    altFr: 'Portrait provisoire — Dr Reda Bousfiha (à remplacer par votre photo)',
-    altEn: 'Temporary portrait — Dr. Reda Bousfiha (to be replaced)',
+    src: '/cabinet-accueil.jpg',
+    altFr: 'Espace d’accueil du cabinet du Dr Reda Bousfiha',
+    altEn: 'Reception area of Dr. Reda Bousfiha clinic',
   },
 
   // Les 4 grandes catégories de soins
   categoryGeneralMedicine: {
-    src: '/src/assets/images/care_general_medicine_1797362100301.jpg',
+    src: '/cabinet-salle-attente.jpg',
     altFr: 'Cabinet de consultation de médecine générale',
     altEn: 'General medicine consultation room',
   },
   categoryAestheticMedicine: {
-    src: '/src/assets/images/care_aesthetic_medicine_1797362100675.jpg',
+    src: '/cabinet-accueil.jpg',
     altFr: 'Salle dédiée à la médecine esthétique',
     altEn: 'Aesthetic medicine treatment suite',
   },
   categoryMedicalLasers: {
-    src: '/images/laser-suite.svg',
+    src: '/cabinet-salle-laser.jpg',
     altFr: 'Plateau technique de lasers médicaux',
     altEn: 'Medical laser treatment room',
   },
   categoryAddictology: {
-    src: '/src/assets/images/care_addictology_support_1797362101304.jpg',
+    src: '/cabinet-salle-attente-verset.jpg',
     altFr: 'Espace d’écoute confidentiel en addictologie',
     altEn: 'Confidential addictology consultation room',
   },
