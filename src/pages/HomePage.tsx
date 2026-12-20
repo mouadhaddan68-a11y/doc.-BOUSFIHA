@@ -7,6 +7,7 @@ import {
   ChevronRight,
   MessageCircle,
   Phone,
+  PlayCircle,
   ShieldCheck,
   Sparkles,
   HeartHandshake,
@@ -271,6 +272,72 @@ export function HomePage() {
                 </Reveal>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. VIDÉO DU CABINET — DÉTATOUAGE DES SOURCILS */}
+      <section className="py-16 lg:py-20 bg-[#FCFBF9] border-b border-[#14202b]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            <div className="lg:col-span-7 space-y-6">
+              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#8C6A40]">
+                <PlayCircle className="w-4 h-4" aria-hidden="true" />
+                {lang === 'en' ? 'A look inside the practice' : 'Au cœur du cabinet'}
+              </p>
+              <div className="space-y-4">
+                <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium leading-tight text-[#14202b]">
+                  {lang === 'en' ? 'Brow tattoo removal' : 'Le détatouage des sourcils'}
+                  <span className="block italic text-[#8C6A40]">
+                    {lang === 'en' ? 'in pictures' : 'en images'}
+                  </span>
+                </h2>
+                <p className="max-w-2xl text-base sm:text-lg text-[#14202b]/75 leading-relaxed">
+                  {lang === 'en'
+                    ? 'Watch a short excerpt of a brow tattoo removal treatment at Dr Bousfiha’s practice. Every treatment is discussed and assessed during an individual consultation.'
+                    : 'Découvrez un aperçu vidéo d’un soin de détatouage des sourcils au cabinet du Dr Bousfiha. Chaque prise en charge est discutée et évaluée lors d’une consultation individuelle.'}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3 pt-1">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#14202b]/10 bg-[#F7F3EE] px-4 py-2 text-xs font-medium text-[#14202b]/75">
+                  <ShieldCheck className="w-4 h-4 text-[#8C6A40]" aria-hidden="true" />
+                  {lang === 'en' ? 'Individual assessment' : 'Évaluation individuelle'}
+                </span>
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#14202b]/10 bg-[#F7F3EE] px-4 py-2 text-xs font-medium text-[#14202b]/75">
+                  <Stethoscope className="w-4 h-4 text-[#8C6A40]" aria-hidden="true" />
+                  {lang === 'en' ? 'Medical practice' : 'Cabinet médical'}
+                </span>
+              </div>
+              <p className="text-xs leading-relaxed text-[#14202b]/55">
+                {lang === 'en'
+                  ? 'The video shows an example of a procedure; suitability and expected results vary from person to person.'
+                  : 'La vidéo présente un exemple de soin ; l’indication et les résultats attendus varient selon chaque personne.'}
+              </p>
+            </div>
+
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="w-full max-w-[360px] rounded-[28px] overflow-hidden border border-[#14202b]/10 bg-[#14202b] shadow-2xl shadow-[#14202b]/15">
+                <div className="flex items-center justify-between px-5 py-3 bg-[#14202b] text-white">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75">
+                    {lang === 'en' ? 'Treatment video' : 'Vidéo du soin'}
+                  </span>
+                  <span className="text-[11px] text-white/55">18 s</span>
+                </div>
+                <video
+                  className="block w-full aspect-[9/16] object-cover bg-black"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster="/images/detatuage-sourcils-poster.webp"
+                  aria-label={lang === 'en' ? 'Brow tattoo removal treatment video' : 'Vidéo du soin de détatouage des sourcils'}
+                >
+                  <source src="/videos/detatouage-sourcils.mp4" type="video/mp4" />
+                  {lang === 'en'
+                    ? 'Your browser does not support HTML video.'
+                    : 'Votre navigateur ne prend pas en charge la vidéo HTML.'}
+                </video>
+              </div>
+            </div>
           </div>
         </div>
       </section>
