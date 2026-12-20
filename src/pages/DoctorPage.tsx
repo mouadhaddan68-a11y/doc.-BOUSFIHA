@@ -24,7 +24,7 @@ export function DoctorPage() {
                 <ResilientImage
                   src={siteImages.doctorPortrait.src}
                   alt={siteImages.doctorPortrait.altFr}
-                  className="w-full h-full object-cover scale-[1.55]"
+                  className="w-full h-full object-cover"
                   eager
                 />
               </div>
