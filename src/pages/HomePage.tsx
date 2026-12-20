@@ -61,7 +61,6 @@ export function HomePage() {
   const [openFaqId, setOpenFaqId] = useState<string | null>(siteConfig.faq[0]?.id ?? null);
   const [reviewIndex, setReviewIndex] = useState(0);
   const [heroIndex, setHeroIndex] = useState(0);
-  const [hasTreatmentVideo, setHasTreatmentVideo] = useState(false);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -71,20 +70,6 @@ export function HomePage() {
     return () => window.clearInterval(timer);
   }, []);
 
-  useEffect(() => {
-    let active = true;
-    fetch('/videos/detatouage-sourcils.mp4', { method: 'HEAD', cache: 'no-store' })
-      .then((response) => {
-        const contentType = (response.headers.get('content-type') ?? '').toLowerCase();
-        if (active) setHasTreatmentVideo(response.ok && contentType.includes('video/mp4'));
-      })
-      .catch(() => {
-        if (active) setHasTreatmentVideo(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const activeHeroSlide = heroSlides[heroIndex] ?? heroSlides[0];
 
@@ -292,8 +277,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {hasTreatmentVideo && (
-        {/* 3. VIDÉO DU CABINET — DÉTATOUAGE DES SOURCILS */}
+      {/* 3. VIDÉO DU CABINET — DÉTATOUAGE DES SOURCILS */}
         <section className="py-16 lg:py-20 bg-[#FCFBF9] border-b border-[#14202b]/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
@@ -345,7 +329,6 @@ export function HomePage() {
                     controls
                     playsInline
                     preload="metadata"
-                    poster="/images/detatuage-sourcils-poster.webp"
                     aria-label={lang === 'en' ? 'Brow tattoo removal treatment video' : 'Vidéo du soin de détatouage des sourcils'}
                   >
                     <source src="/videos/detatouage-sourcils.mp4" type="video/mp4" />
@@ -359,7 +342,6 @@ export function HomePage() {
           </div>
         </section>
   
-        )}
 
       {/* 3. AVIS GOOGLE (conditionnel) */}
       {showReviews && activeReview && (
