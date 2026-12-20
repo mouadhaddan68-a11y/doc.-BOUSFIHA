@@ -53,7 +53,7 @@ export const siteConfig = {
       
     ],
     googleMapsLink: 'https://maps.app.goo.gl/yBr9ZVetHrGRFqdm9',
-    googleMapsEmbedUrl: 'https://maps.google.com/maps?q=34.0177669,-5.0549151&z=17&output=embed',
+    googleMapsEmbedUrl: 'https://maps.google.com/maps?q=Cabinet+Dr+Reda+Bousfiha+F%C3%A8s&hl=fr&z=16&output=embed',
     directionsLink: 'https://www.google.com/maps/dir/?api=1&destination=34.0177669,-5.0549151',
     servedAreas: 'Fès',
     // Optionnel : si renseignée, une carte « Réserver en ligne » apparaît dans la section Contact
