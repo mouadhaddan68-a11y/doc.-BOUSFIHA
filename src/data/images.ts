@@ -37,7 +37,7 @@ export const siteImages = {
 
   // Portrait officiel fourni pour le Dr Bousfiha
   doctorPortrait: {
-    src: '/images/dr-bousfiha-portrait-20261219.webp',
+    src: '/images/dr-bousfiha-profile-20261220.webp',
     altFr: 'Portrait du Dr Reda Bousfiha, médecin au cabinet',
     altEn: 'Portrait of Dr Reda Bousfiha at his clinic',
   },

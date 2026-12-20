@@ -353,7 +353,7 @@ export function HomePage() {
                         ? siteImages.doctorPortrait.altEn
                         : siteImages.doctorPortrait.altFr
                     }
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-cover scale-[1.55]"
                   />
                 </div>
               </Reveal>
