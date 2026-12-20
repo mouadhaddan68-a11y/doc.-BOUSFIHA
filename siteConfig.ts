@@ -39,14 +39,16 @@ export const siteConfig = {
   contact: {
     phoneDisplay: '06 75 35 40 48',
     phoneHref: 'tel:+212675354048',
+    phone2Display: '05 35 68 12 74',
+    phone2Href: 'tel:+212535681274',
     whatsappNumber: '212675354048',
     whatsappDefaultMessage: 'Bonjour Dr Bousfiha, je souhaite prendre rendez-vous.',
     whatsappHref:
       'https://wa.me/212675354048?text=Bonjour%20Dr%20Bousfiha%2C%20je%20souhaite%20prendre%20rendez-vous.',
-    email: '',
+    email: 'drbousfihareda@gmail.com',
     city: 'Fès, Maroc',
-    address: '35 Lot Belair, Route Ras El Ma',
-    accessNote: 'Bureaux Bensouda, Bureau 11, 3ème étage, en face de l’Arrondissement Bensouda. Consultations sur rendez-vous.',
+    address: 'Bureaux Bensouda, Route Ras Al Maa, Bureau n°11, 3e étage',
+    accessNote: 'En face de l’Arrondissement de Bensouda. Consultations sur rendez-vous.',
     hours: [
       { day: 'Consultations', dayEn: 'Appointments', time: 'Sur rendez-vous' },
       
@@ -82,8 +84,10 @@ export const siteConfig = {
   },
 
   socials: {
-    instagram: '',
-    facebook: '',
+    instagram: 'https://www.instagram.com/drbousfihareda/',
+    facebook: 'https://www.facebook.com/drbousfihareda',
+    youtube: 'https://www.youtube.com/@drbousfihareda',
+    tiktok: 'https://www.tiktok.com/@drbousfihareda',
     linkedin: '',
   },
 
@@ -187,9 +191,9 @@ export const siteConfig = {
     editorName: 'Dr Reda Bousfiha',
     professionalTitle: 'Médecin',
     orderRegistration: '',
-    address: '35 Lot Belair, Route Ras El Ma, Fès, Maroc',
+    address: 'Bureaux Bensouda, Route Ras Al Maa, Bureau n°11, 3e étage, Fès, Maroc',
     phone: '06 75 35 40 48',
-    email: '',
+    email: 'drbousfihareda@gmail.com',
     hostName: 'Cloudflare Pages (Cloudflare, Inc.)',
     hostDetails: '101 Townsend St, San Francisco, CA 94107, États-Unis — https://www.cloudflare.com',
     dataPolicy:
