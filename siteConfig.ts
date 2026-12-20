@@ -52,9 +52,9 @@ export const siteConfig = {
       
       
     ],
-    googleMapsLink: 'https://www.google.com/maps/search/?api=1&query=35+Lot+Belair%2C+Route+Ras+El+Ma%2C+F%C3%A8s%2C+Maroc',
-    googleMapsEmbedUrl: 'https://maps.google.com/maps?q=35+Lot+Belair%2C+Route+Ras+El+Ma%2C+F%C3%A8s%2C+Maroc&output=embed',
-    directionsLink: 'https://www.google.com/maps/dir/?api=1&destination=35+Lot+Belair%2C+Route+Ras+El+Ma%2C+F%C3%A8s%2C+Maroc',
+    googleMapsLink: 'https://maps.app.goo.gl/yBr9ZVetHrGRFqdm9',
+    googleMapsEmbedUrl: 'https://maps.google.com/maps?q=34.0177669,-5.0549151&z=17&output=embed',
+    directionsLink: 'https://www.google.com/maps/dir/?api=1&destination=34.0177669,-5.0549151',
     servedAreas: 'Fès',
     // Optionnel : si renseignée, une carte « Réserver en ligne » apparaît dans la section Contact
     bookingUrl: '',
