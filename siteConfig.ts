@@ -152,6 +152,30 @@ export const siteConfig = {
       afterImage: '/ba-excroissance-apres.jpg',
       note: 'Résultat variable selon chaque patient.',
     },
+    {
+      id: 'epilation-laser-4-seances',
+      title: 'Épilation laser · 4 séances',
+      category: 'Lasers médicaux · Épilation',
+      beforeImage: '/ba-epilation-avant.jpg',
+      afterImage: '/ba-epilation-apres.jpg',
+      note: 'Résultat variable selon chaque patient.',
+    },
+    {
+      id: 'cicatrice-laser',
+      title: 'Traitement des cicatrices par laser',
+      category: 'Lasers médicaux · Cicatrices',
+      beforeImage: '/ba-cicatrice-avant.jpg',
+      afterImage: '/ba-cicatrice-apres.jpg',
+      note: 'Résultat obtenu après plusieurs séances.',
+    },
+    {
+      id: 'taches-pigmentaires',
+      title: 'Taches pigmentaires',
+      category: 'Lasers médicaux · Pigmentation',
+      beforeImage: '/ba-taches-avant.jpg',
+      afterImage: '/ba-taches-apres.jpg',
+      note: 'Les taches pigmentaires demandent un diagnostic précis.',
+    },
   ] as BeforeAfterItem[],
 
   faq: [
