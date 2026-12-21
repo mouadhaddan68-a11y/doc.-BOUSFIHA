@@ -95,7 +95,7 @@ export const siteConfig = {
     // Passer à true et remplir `reviews` ci-dessous pour afficher le carrousel d'avis Google
     showReviews: false,
     // Passer à true et remplir `beforeAfterItems` pour activer la page /avant-apres et la section d'accueil
-    showBeforeAfter: false,
+    showBeforeAfter: true,
     // Passer à true et renseigner de vraies valeurs dans `stats` pour afficher le bandeau de chiffres
     showStats: false,
   },
@@ -110,7 +110,24 @@ export const siteConfig = {
     { id: 'consult', value: '[À COMPLÉTER]', label: 'Sur rendez-vous', labelEn: 'By appointment' },
   ] as StatItem[],
 
-  beforeAfterItems: [] as BeforeAfterItem[],
+  beforeAfterItems: [
+    {
+      id: 'projection-menton',
+      title: 'Projection du menton',
+      category: 'Médecine esthétique · Acide hyaluronique',
+      beforeImage: '/ba-menton-avant.jpg',
+      afterImage: '/ba-menton-apres.jpg',
+      note: 'Résultat variable selon chaque patient.',
+    },
+    {
+      id: 'retrait-excroissance-cutanee',
+      title: 'Retrait d’une excroissance cutanée',
+      category: 'Médecine esthétique · Peau',
+      beforeImage: '/ba-excroissance-avant.jpg',
+      afterImage: '/ba-excroissance-apres.jpg',
+      note: 'Résultat variable selon chaque patient.',
+    },
+  ] as BeforeAfterItem[],
 
   faq: [
     {
