@@ -62,7 +62,7 @@ const heroSlides = [
 export function HomePage() {
   const { lang, t } = useLanguage();
   const [openFaqId, setOpenFaqId] = useState<string | null>(siteConfig.faq[0]?.id ?? null);
-  const [reviewIndex, setReviewIndex] = useState(0);
+  const reviewsRef = useRef<HTMLDivElement>(null);
   const [heroIndex, setHeroIndex] = useState(0);
   const heroMediaRef = useRef<HTMLDivElement>(null);
 
@@ -113,7 +113,11 @@ export function HomePage() {
     Stethoscope,
   ];
 
-  const activeReview = siteConfig.reviews[reviewIndex];
+  const scrollReviews = (direction: 1 | -1) => {
+    const node = reviewsRef.current;
+    if (!node) return;
+    node.scrollBy({ left: direction * (node.clientWidth * 0.8), behavior: 'smooth' });
+  };
 
   return (
     <>
@@ -273,64 +277,94 @@ export function HomePage() {
       </section>
 
       {/* 3. AVIS GOOGLE (conditionnel) */}
-      {showReviews && activeReview && (
+      {showReviews && (
         <section className="py-16 lg:py-20 bg-[#F7F3EE]">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#8C6A40] mb-2">
-                {t.home.reviewsKicker}
-              </p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#14202b]">
-                {t.home.reviewsTitlePrefix}{' '}
-                <span className="italic text-[#8C6A40]">{t.home.reviewsTitleAccent}</span>
-              </h2>
-            </div>
-
-            <div className="bg-[#FCFBF9] rounded-2xl border border-[#14202b]/10 p-8 sm:p-10 space-y-5">
-              <div className="flex justify-center gap-1" aria-label={`${activeReview.rating} sur 5`}>
-                {Array.from({ length: activeReview.rating }).map((_, i) => (
-                  <Star
-                    key={i}
-                    className="w-4 h-4 fill-[#B8956A] text-[#B8956A]"
-                    aria-hidden="true"
-                  />
-                ))}
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mb-10">
+              <div className="space-y-3">
+                <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#8C6A40]">
+                  <span className="h-px w-8 bg-[#8C6A40]" aria-hidden="true" />
+                  {lang === 'en' ? 'Google reviews' : 'Avis Google'}
+                </p>
+                <h2 className="font-serif text-4xl sm:text-5xl font-medium leading-[1.05] text-[#14202b]">
+                  {lang === 'en' ? 'What our' : 'Ce que disent'}
+                  <br />
+                  <span className="italic text-[#8C6A40]">{lang === 'en' ? 'patients say' : 'nos patients'}</span>
+                </h2>
               </div>
-              <blockquote className="font-serif text-xl sm:text-2xl italic text-[#14202b] leading-relaxed">
-                « {activeReview.comment} »
-              </blockquote>
-              <p className="text-xs text-[#14202b]/65">
-                {activeReview.author} · {activeReview.date}
-              </p>
 
-              {siteConfig.reviews.length > 1 && (
-                <div className="flex items-center justify-center gap-3 pt-2">
+              <div className="flex items-center gap-8 lg:gap-12">
+                <a
+                  href={siteConfig.contact.googleMapsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-4"
+                  aria-label={lang === 'en' ? 'See all Google reviews' : 'Voir tous les avis Google'}
+                >
+                  <span className="font-serif text-6xl leading-none text-[#14202b]">{siteConfig.reviewsSummary.rating}</span>
+                  <span className="space-y-1">
+                    <span className="flex gap-0.5" aria-hidden="true">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star key={i} className="w-4 h-4 fill-[#C9A66B] text-[#C9A66B]" />
+                      ))}
+                    </span>
+                    <span className="block text-sm text-[#14202b]/65">
+                      {siteConfig.reviewsSummary.count} {lang === 'en' ? 'Google reviews' : 'avis Google'}
+                    </span>
+                  </span>
+                </a>
+                <div className="hidden sm:flex items-center gap-3">
                   <button
                     type="button"
-                    onClick={() =>
-                      setReviewIndex((prev) =>
-                        prev === 0 ? siteConfig.reviews.length - 1 : prev - 1,
-                      )
-                    }
-                    aria-label="Avis précédent"
-                    className="w-10 h-10 rounded-full border border-[#14202b]/15 flex items-center justify-center hover:bg-[#14202b]/5 cursor-pointer"
+                    onClick={() => scrollReviews(-1)}
+                    aria-label={lang === 'en' ? 'Previous reviews' : 'Avis précédents'}
+                    className="h-12 w-12 rounded-full border border-[#14202b]/15 bg-white flex items-center justify-center hover:bg-[#14202b]/5 transition-colors"
                   >
-                    <ChevronLeft className="w-4 h-4" />
+                    <ChevronLeft className="w-5 h-5" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
-                    onClick={() =>
-                      setReviewIndex((prev) =>
-                        prev === siteConfig.reviews.length - 1 ? 0 : prev + 1,
-                      )
-                    }
-                    aria-label="Avis suivant"
-                    className="w-10 h-10 rounded-full border border-[#14202b]/15 flex items-center justify-center hover:bg-[#14202b]/5 cursor-pointer"
+                    onClick={() => scrollReviews(1)}
+                    aria-label={lang === 'en' ? 'Next reviews' : 'Avis suivants'}
+                    className="h-12 w-12 rounded-full border border-[#14202b]/15 bg-white flex items-center justify-center hover:bg-[#14202b]/5 transition-colors"
                   >
-                    <ChevronRight className="w-4 h-4" />
+                    <ChevronRight className="w-5 h-5" aria-hidden="true" />
                   </button>
                 </div>
-              )}
+              </div>
+            </div>
+
+            <div
+              ref={reviewsRef}
+              className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {siteConfig.reviews.map((review) => (
+                <article
+                  key={review.id}
+                  className="snap-start shrink-0 basis-[88%] sm:basis-[calc(50%-0.625rem)] lg:basis-[calc(33.333%-0.85rem)] rounded-[28px] border border-[#14202b]/10 bg-white p-7 sm:p-8 flex flex-col"
+                >
+                  <span className="font-serif text-6xl leading-none text-[#D9C7AA]" aria-hidden="true">“</span>
+                  <p dir="auto" className="mt-3 flex-1 text-[15px] leading-8 text-[#14202b]/85">
+                    {review.comment}
+                  </p>
+                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#14202b]/10 pt-5">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="h-12 w-12 shrink-0 rounded-full bg-[#EFE6D8] text-[#8C6A40] flex items-center justify-center font-semibold">
+                        {review.author.charAt(0).toUpperCase()}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block font-medium text-[#14202b] truncate">{review.author}</span>
+                        <span className="block text-sm text-[#14202b]/60">{review.date}</span>
+                      </span>
+                    </div>
+                    <span className="flex gap-0.5 shrink-0" aria-label={`${review.rating} / 5`}>
+                      {Array.from({ length: review.rating }).map((_, i) => (
+                        <Star key={i} className="w-3.5 h-3.5 fill-[#C9A66B] text-[#C9A66B]" aria-hidden="true" />
+                      ))}
+                    </span>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>

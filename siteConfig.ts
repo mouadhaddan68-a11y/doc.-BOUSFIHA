@@ -93,7 +93,7 @@ export const siteConfig = {
 
   features: {
     // Passer à true et remplir `reviews` ci-dessous pour afficher le carrousel d'avis Google
-    showReviews: false,
+    showReviews: true,
     // Passer à true et remplir `beforeAfterItems` pour activer la page /avant-apres et la section d'accueil
     showBeforeAfter: true,
     // Passer à true et renseigner de vraies valeurs dans `stats` pour afficher le bandeau de chiffres
@@ -101,7 +101,32 @@ export const siteConfig = {
   },
 
   // Laisser vide tant que de vrais avis ne sont pas ajoutés
-  reviews: [] as ReviewItem[],
+  reviewsSummary: { rating: '4,7', count: 58 },
+  reviews: [
+    {
+      id: 'avis-fatiha-bellile',
+      author: 'Fatiha Bellile',
+      date: 'Septembre 2026',
+      rating: 5,
+      comment:
+        'بكل صراحة تجربة ممتازة مع الدكتور، من أول زيارة حسّيت بالاهتمام والاحترافية. نصحني وشرح ليا كلشي بكل وضوح، والحمد لله كان فعلاً فالمستوى والتعامل ديالو راقي ومريح. شكراً بزاف دكتور على النصيحة والاهتمام، ونتمنى ليك مزيد من النجاح والتوفيق. أكيد غادي ننصح بيك أي واحد محتاج طبيب مزيان ومحترف ❤️',
+    },
+    {
+      id: 'avis-meryam-ma',
+      author: 'Meryam Ma',
+      date: 'Novembre 2026',
+      rating: 5,
+      comment:
+        'دكتور في المستوى إنسان محترم والخبرة فالمجال لكن عندي ملاحظة لبنت لي في الإستقبال لا علاقة بالإحترام والتعامل ماشي لمرا لكبيرة بنت صغيرة متعجرفة عكس الدكتور انسان طيب ومتواضع',
+    },
+    {
+      id: 'avis-rabia-jaouad',
+      author: 'Rabia Jaouad',
+      date: 'Octobre 2026',
+      rating: 5,
+      comment: 'طبيب في الاستماع و تشخيص في المستوى . الله يجزيك كل خير',
+    },
+  ] as ReviewItem[],
 
   // Section masquée tant que les valeurs restent des placeholders ou que features.showStats est false
   stats: [
