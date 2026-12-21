@@ -479,6 +479,12 @@ export const services: MedicalService[] = [
           'Un protocole d’attaque puis d’entretien est souvent envisagé, mais le nombre exact de séances est variable selon chaque patient et précisé lors de la consultation.',
       },
     ],
+    video: {
+      src: '/skinbooster-ramadan.mp4',
+      poster: '/skinbooster-ramadan.jpg',
+      title: 'Préparer sa peau avant Ramadan',
+      caption: 'Séance de skinbooster au cabinet du Dr Reda Bousfiha : hydrater la peau en profondeur, lisser les ridules et redonner de l’éclat.',
+    },
     relatedSlugs: [
       'peelings-microneedling',
       'prp-visage-cuir-chevelu',
