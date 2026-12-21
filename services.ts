@@ -592,6 +592,12 @@ export const services: MedicalService[] = [
           'Les périodes de moindre ensoleillement sont souvent privilégiées pour certains peelings ; le protocole est défini lors de la consultation.',
       },
     ],
+    video: {
+      src: '/hydrafacial-carbonpeel.mp4',
+      poster: '/hydrafacial-carbonpeel.jpg',
+      title: 'Hydrafacial et Carbon Peel',
+      caption: 'Un moment de soin du visage au cabinet du Dr Reda Bousfiha : Hydrafacial et Carbon Peel.',
+    },
     relatedSlugs: [
       'taches-pigmentaires-melasma',
       'cicatrices-acne-vergetures',
