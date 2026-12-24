@@ -2,13 +2,13 @@ const cases = [
   {
     title: 'Taches pigmentaires',
     note: 'Traitement combiné.',
-    image: '/images/avant-apres-taches.jpg',
+    image: '/avant-apres-taches.jpg',
   },
   {
     title: 'Rosacée',
     note: 'Traitement au laser Harmony XL Pro (Dye-VL).',
-    image: '/images/avant-apres-rosacee.jpg',
-    video: '/videos/avant-apres-rosacee.mp4',
+    image: '/avant-apres-rosacee.jpg',
+    video: '/avant-apres-rosacee.mp4',
   },
 ];
 
