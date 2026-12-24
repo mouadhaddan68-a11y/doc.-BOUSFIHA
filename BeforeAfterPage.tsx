@@ -1,6 +1,7 @@
 import { siteConfig } from '../data/siteConfig';
 import { PageSeo } from '../components/PageSeo';
 import { BeforeAfterGallery } from '../components/BeforeAfterGallery';
+import { BeforeAfterSlider } from '../components/BeforeAfterSlider';
 import { ContactSection } from '../components/ContactSection';
 
 export function BeforeAfterPage() {
@@ -27,6 +28,21 @@ export function BeforeAfterPage() {
             </p>
           </div>
 
+          {siteConfig.beforeAfterItems.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {siteConfig.beforeAfterItems.map((item) => (
+                <BeforeAfterSlider
+                  key={item.id}
+                  item={item}
+                  disclaimerNote="Chaque résultat dépend de la situation de départ."
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="bg-[#FCFBF9] rounded-2xl border border-[#14202b]/10 p-8 text-sm text-[#14202b]/75">
+              Aucun document clinique n’est publié pour le moment.
+            </div>
+          )}
           <BeforeAfterGallery />
         </div>
       </section>

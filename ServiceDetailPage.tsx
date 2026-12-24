@@ -18,6 +18,7 @@ import { siteConfig } from '../data/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
 import { PageSeo } from '../components/PageSeo';
 import { ResilientImage } from '../components/ResilientImage';
+import { Reveal } from '../components/Reveal';
 import { ContactSection } from '../components/ContactSection';
 
 export function ServiceDetailPage() {
@@ -143,15 +144,45 @@ export function ServiceDetailPage() {
         </div>
       </section>
 
+      {service.video && (
+        <section className="py-14 lg:py-16 bg-[#F7F3EE]">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+              <Reveal direction="left" className="md:col-span-5">
+                <div className="mx-auto w-full max-w-[18rem] sm:max-w-xs rounded-2xl overflow-hidden aspect-[9/16] border border-[#14202b]/10 shadow-sm bg-black">
+                  <video
+                    className="h-full w-full object-cover"
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster={service.video.poster}
+                    aria-label={service.video.title}
+                  >
+                    <source src={service.video.src} type="video/mp4" />
+                  </video>
+                </div>
+              </Reveal>
+              <Reveal direction="right" className="md:col-span-7">
+                <div className="space-y-3">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-[#8C6A40]">
+                    {lang === 'en' ? 'In video' : 'En vidéo'}
+                  </p>
+                  <h2 className="font-serif text-2xl sm:text-3xl text-[#14202b]">{service.video.title}</h2>
+                  <p className="text-[#14202b]/80 leading-[1.8]">{service.video.caption}</p>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+      )}
+
       {service.slug === 'detatouage-laser' && (
         <section className="py-10 bg-[#F7F3EE]">
-          <div className="max-w-sm mx-auto px-4 space-y-3">
-            <h2 className="font-serif text-2xl font-semibold text-[#14202b] text-center">
-              {lang === 'en' ? 'Treatment video' : 'Vidéo du soin'}
-            </h2>
+          <div className="max-w-sm mx-auto px-4">
             <video
               src="/videos/detatouage-laser-bras.mp4"
               poster="/images/detatouage-laser-bras.jpg"
+              aria-label={lang === 'en' ? 'Laser tattoo removal on the arm' : 'Détatouage laser sur le bras'}
               controls
               playsInline
               preload="none"

@@ -39,22 +39,24 @@ export const siteConfig = {
   contact: {
     phoneDisplay: '06 75 35 40 48',
     phoneHref: 'tel:+212675354048',
+    phone2Display: '05 35 68 12 74',
+    phone2Href: 'tel:+212535681274',
     whatsappNumber: '212675354048',
     whatsappDefaultMessage: 'Bonjour Dr Bousfiha, je souhaite prendre rendez-vous.',
     whatsappHref:
       'https://wa.me/212675354048?text=Bonjour%20Dr%20Bousfiha%2C%20je%20souhaite%20prendre%20rendez-vous.',
-    email: '',
+    email: 'drbousfihareda@gmail.com',
     city: 'Fès, Maroc',
-    address: 'Bureaux Bensouda',
-    accessNote: 'Consultations sur rendez-vous.',
+    address: 'Bureaux Bensouda, Route Ras Al Maa, Bureau n°11, 3e étage',
+    accessNote: 'En face de l’Arrondissement de Bensouda. Consultations sur rendez-vous.',
     hours: [
       { day: 'Consultations', dayEn: 'Appointments', time: 'Sur rendez-vous' },
       
       
     ],
-    googleMapsLink: 'https://www.google.com/maps/search/?api=1&query=Dr+Reda+Bousfiha+Bureaux+Bensouda+Fes',
-    googleMapsEmbedUrl: 'https://maps.google.com/maps?q=Dr%20Reda%20Bousfiha%20Bureaux%20Bensouda%20Fes&output=embed',
-    directionsLink: 'https://www.google.com/maps/search/?api=1&query=Dr+Reda+Bousfiha+Bureaux+Bensouda+Fes',
+    googleMapsLink: 'https://maps.app.goo.gl/yBr9ZVetHrGRFqdm9',
+    googleMapsEmbedUrl: 'https://maps.google.com/maps?q=Cabinet+Dr+Reda+Bousfiha+F%C3%A8s&hl=fr&z=16&output=embed',
+    directionsLink: 'https://www.google.com/maps/dir/?api=1&destination=34.0177669,-5.0549151',
     servedAreas: 'Fès',
     // Optionnel : si renseignée, une carte « Réserver en ligne » apparaît dans la section Contact
     bookingUrl: '',
@@ -82,14 +84,16 @@ export const siteConfig = {
   },
 
   socials: {
-    instagram: '',
-    facebook: '',
+    instagram: 'https://www.instagram.com/drbousfihareda/',
+    facebook: 'https://www.facebook.com/drbousfihareda',
+    youtube: 'https://www.youtube.com/@drbousfihareda',
+    tiktok: 'https://www.tiktok.com/@drbousfihareda',
     linkedin: '',
   },
 
   features: {
     // Passer à true et remplir `reviews` ci-dessous pour afficher le carrousel d'avis Google
-    showReviews: false,
+    showReviews: true,
     // Passer à true et remplir `beforeAfterItems` pour activer la page /avant-apres et la section d'accueil
     showBeforeAfter: true,
     // Passer à true et renseigner de vraies valeurs dans `stats` pour afficher le bandeau de chiffres
@@ -97,7 +101,32 @@ export const siteConfig = {
   },
 
   // Laisser vide tant que de vrais avis ne sont pas ajoutés
-  reviews: [] as ReviewItem[],
+  reviewsSummary: { rating: '4,7', count: 58 },
+  reviews: [
+    {
+      id: 'avis-fatiha-bellile',
+      author: 'Fatiha Bellile',
+      date: 'Septembre 2026',
+      rating: 5,
+      comment:
+        'بكل صراحة تجربة ممتازة مع الدكتور، من أول زيارة حسّيت بالاهتمام والاحترافية. نصحني وشرح ليا كلشي بكل وضوح، والحمد لله كان فعلاً فالمستوى والتعامل ديالو راقي ومريح. شكراً بزاف دكتور على النصيحة والاهتمام، ونتمنى ليك مزيد من النجاح والتوفيق. أكيد غادي ننصح بيك أي واحد محتاج طبيب مزيان ومحترف ❤️',
+    },
+    {
+      id: 'avis-meryam-ma',
+      author: 'Meryam Ma',
+      date: 'Novembre 2026',
+      rating: 5,
+      comment:
+        'دكتور في المستوى إنسان محترم والخبرة فالمجال لكن عندي ملاحظة لبنت لي في الإستقبال لا علاقة بالإحترام والتعامل ماشي لمرا لكبيرة بنت صغيرة متعجرفة عكس الدكتور انسان طيب ومتواضع',
+    },
+    {
+      id: 'avis-rabia-jaouad',
+      author: 'Rabia Jaouad',
+      date: 'Octobre 2026',
+      rating: 5,
+      comment: 'طبيب في الاستماع و تشخيص في المستوى . الله يجزيك كل خير',
+    },
+  ] as ReviewItem[],
 
   // Section masquée tant que les valeurs restent des placeholders ou que features.showStats est false
   stats: [
@@ -106,7 +135,48 @@ export const siteConfig = {
     { id: 'consult', value: '[À COMPLÉTER]', label: 'Sur rendez-vous', labelEn: 'By appointment' },
   ] as StatItem[],
 
-  beforeAfterItems: [] as BeforeAfterItem[],
+  beforeAfterItems: [
+    {
+      id: 'projection-menton',
+      title: 'Projection du menton',
+      category: 'Médecine esthétique · Acide hyaluronique',
+      beforeImage: '/ba-menton-avant.jpg',
+      afterImage: '/ba-menton-apres.jpg',
+      note: 'Résultat variable selon chaque patient.',
+    },
+    {
+      id: 'retrait-excroissance-cutanee',
+      title: 'Retrait d’une excroissance cutanée',
+      category: 'Médecine esthétique · Peau',
+      beforeImage: '/ba-excroissance-avant.jpg',
+      afterImage: '/ba-excroissance-apres.jpg',
+      note: 'Résultat variable selon chaque patient.',
+    },
+    {
+      id: 'epilation-laser-4-seances',
+      title: 'Épilation laser · 4 séances',
+      category: 'Lasers médicaux · Épilation',
+      beforeImage: '/ba-epilation-avant.jpg',
+      afterImage: '/ba-epilation-apres.jpg',
+      note: 'Résultat variable selon chaque patient.',
+    },
+    {
+      id: 'cicatrice-laser',
+      title: 'Traitement des cicatrices par laser',
+      category: 'Lasers médicaux · Cicatrices',
+      beforeImage: '/ba-cicatrice-avant.jpg',
+      afterImage: '/ba-cicatrice-apres.jpg',
+      note: 'Résultat obtenu après plusieurs séances.',
+    },
+    {
+      id: 'taches-pigmentaires',
+      title: 'Taches pigmentaires',
+      category: 'Lasers médicaux · Pigmentation',
+      beforeImage: '/ba-taches-avant.jpg',
+      afterImage: '/ba-taches-apres.jpg',
+      note: 'Les taches pigmentaires demandent un diagnostic précis.',
+    },
+  ] as BeforeAfterItem[],
 
   faq: [
     {
@@ -187,9 +257,9 @@ export const siteConfig = {
     editorName: 'Dr Reda Bousfiha',
     professionalTitle: 'Médecin',
     orderRegistration: '',
-    address: 'Bureaux Bensouda, Fès, Maroc',
+    address: 'Bureaux Bensouda, Route Ras Al Maa, Bureau n°11, 3e étage, Fès, Maroc',
     phone: '06 75 35 40 48',
-    email: '',
+    email: 'drbousfihareda@gmail.com',
     hostName: 'Cloudflare Pages (Cloudflare, Inc.)',
     hostDetails: '101 Townsend St, San Francisco, CA 94107, États-Unis — https://www.cloudflare.com',
     dataPolicy:
