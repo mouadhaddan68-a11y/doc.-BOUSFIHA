@@ -10,6 +10,12 @@ const cases = [
     image: '/avant-apres-rosacee.jpg',
     video: '/avant-apres-rosacee.mp4',
   },
+  {
+    title: 'Détatouage laser des bras',
+    note: 'Exemple de traitement par laser.',
+    image: '/detatouage-laser-bras.jpg',
+    video: '/detatouage-laser-bras.mp4',
+  },
 ];
 
 export function BeforeAfterGallery() {
@@ -18,7 +24,14 @@ export function BeforeAfterGallery() {
       {cases.map((c) => (
         <figure key={c.title} className="bg-[#FCFBF9] rounded-2xl border border-[#14202b]/10 overflow-hidden">
           {c.video ? (
-            <video src={c.video} poster={c.image} controls playsInline preload="none" className="w-full h-auto" />
+            <video
+              src={c.video}
+              poster={c.image}
+              controls
+              playsInline
+              preload="metadata"
+              className="w-full aspect-video object-cover"
+            />
           ) : (
             <img src={c.image} alt={`${c.title} : avant et après`} loading="lazy" className="w-full h-auto" />
           )}
